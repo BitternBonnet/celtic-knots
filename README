@@ -1,0 +1,56 @@
+You'll need to employ the usual tricks to get this to run with your setup.
+
+-------------------------------------------------------------------------------
+Rough outline of the strand calculation algorithm, if you are interested:
+-------------------------------------------------------------------------------
+Strands are tracked through a 1D array that functions like a linked list. Each 
+index represents a section of a strand as it leaves an intersection, with 
+2 * widthOfInputGrid strands per row in the input grid. If the index represents
+the head of a strand it stores -1, otherwise it stores the index of a strand it
+connects to.
+
+For each repetition of the pattern, the calculations are done row by row from
+the input grid. For each strand in each row, the slant of the strand and its 
+intersection types are determined to find strands to the left and to the top. 
+If one is defined, the current strand is joined to it, and if both are defined
+then those trees get joined together. After each repetition, all the strands
+are flattened so that all strands represent the head of a tree or point 
+directly to the head of the tree.
+
+After the first repetition is complete, strand lengths are calculated. To do
+this, a second data structure is constructed to describe the endpoints of 
+each strand. With all the strands flattened down it is easy to see where a line
+intersects with the top and bottom edge. The data structures stores the two 
+intersection points in pairs. Then, a trace method can be used to get the other
+element of the pair.
+
+The trace method is used within a loop to follow the strand from its origin 
+through the knot until it returns to where it started. Although only one 
+"frame" of the knot is shown, neighboring frames can be simulated by entering
+the strand again at the same position from the opposite side: if the strand is
+traced to the bottom of the strand, the next phase of the trace starts at the
+top in the same position and vice versa. Maximum and minimum offsets from the
+original frame are captured during this process, as are the total number of 
+exits at both sides.
+
+The distance between the maximum and minimum represents the strand length. If
+the strand exits high and low in equal amounts then that indicates the strand
+loops back in on itself and length is added to accommodate for that. 
+
+When all strand lengths have been calculated, their LCM is taken. Each 
+individual strand length is a measure of how long it takes the strand to 
+return to its original position, so the LCM represents how long it takes for
+every strand to return to its original position at once. Further repetitions of
+the pattern are then done according to this amount.
+
+Finally, the strands are joined at the top and bottom for the cases when they
+go off the edge and then return. For the heads of trees on the top edge, the 
+trace method is used again to determine where the strand has an inflection 
+point, both entering and exiting low. These positions are listed and then the
+trees at those heads are joined. After the head strands have been sorted, the 
+unjoined strands at the bottom can be joined as if they were connected at the
+top, since the pattern repeats there.
+
+After the calculations are complete and the number of strands has been 
+determined (this cannot be known until the final step is completed!) then the
+grid is rendered in color and color controls for each strand are created.
