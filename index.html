@@ -4,93 +4,108 @@
     <title>Celtic Knot Designer</title>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="controller.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amarante&family=Faculty+Glyphic&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
+    <div id="navbar">
+        <div id="site-name">
+            <a href='https://bitternbonnet.github.io/project-portfolio'>
+                <h1>❧ 2026 Projects ☙</h1>
+            </a>
+        </div>
+    </div>
+    <hr>
     <h1>Celtic Knot Designer</h1>
-    <div class="horizontal-container">
-        <div id="input">
-            <div class="horizontal-container">
-                <div>
-                    <div id="input-options">
-                        <h2>Define</h2>
-                        <div>
-                            <div id="dimensions" class="settings">
-                                <h3>Dimensions</h3>
-                                <div class="horizontal-container" id="width">
-                                    <p>Ribbon Width:</p>
-                                    <div id="dimensions-width-minus" class="button sign">-</div>
-                                    <div id="dimensions-width-count" class="amount">1</div>
-                                    <div id="dimensions-width-plus" class="button sign">+</div>
-                                </div>
-                                <div class="horizontal-container" id="length">
-                                    <p>Pattern Length:</p>
-                                    <div id="dimensions-length-minus" class="button sign">-</div>
-                                    <div id="dimensions-length-count" class="amount">1</div>
-                                    <div id="dimensions-length-plus" class="button sign">+</div>
-                                </div>
+    <div id="input" class="card">
+        <h2>Define</h2>
+        <div class="horizontal-container">
+            <div>
+                <div id="input-options">
+                    <div>
+                        <div id="dimensions" class="settings">
+                            <h3>Dimensions</h3>
+                            <div class="horizontal-container" id="width">
+                                <p>Ribbon Width:</p>
+                                <div id="dimensions-width-minus" class="button sign">-</div>
+                                <div id="dimensions-width-count" class="amount">1</div>
+                                <div id="dimensions-width-plus" class="button sign">+</div>
                             </div>
-                            <div id="intersection-types" class="settings">
-                                <h3>Intersection Types</h3>
-                                <div class="horizontal-container">
-                                    <p class="it-d">Diagonal</p>
-                                    <p class="it-g">Grainwise</p>
-                                    <p class="it-cg">Cross-Grainwise</p>
-                                </div>
-                                <p>Click on the nodes in the grid below to alternate between the different intersection
-                                    types.</p>
+                            <div class="horizontal-container" id="length">
+                                <p>Pattern Length:</p>
+                                <div id="dimensions-length-minus" class="button sign">-</div>
+                                <div id="dimensions-length-count" class="amount">1</div>
+                                <div id="dimensions-length-plus" class="button sign">+</div>
                             </div>
                         </div>
-                    </div>
-                    <div id="input-grid">
+                        <div id="intersection-types" class="settings">
+                            <h3>Intersection Types</h3>
+                            <div class="horizontal-container">
+                                <p class="it-d">Diagonal</p>
+                                <p class="it-g">Grainwise</p>
+                                <p class="it-cg">Cross-Grainwise</p>
+                            </div>
+                            <p>Click on the nodes in the grid below to alternate between the different intersection
+                                types.</p>
+                        </div>
                     </div>
                 </div>
-                <div id="output-rough">
-                    <div id="rough-settings" class="settings">
-                        <h3>Preview</h3>
-                        <div class="horizontal-container">
-                            <div>
-                                <div class="horizontal-container" id="period">
-                                    <p>Repeats:</p>
-                                    <div id="simple-period-minus" class="button sign">-</div>
-                                    <div id="simple-period-count" class="amount">1</div>
-                                    <div id="simple-period-plus" class="button sign">+</div>
-                                </div>
-                                <div class="button" id="rough-show-period">Highlight Repeats Off</div>
-                            </div>
-                            <div id="calculate-wrapper" class="settings">
-                                <div class="button" id="colorized-calculate-button">Calculate Colors</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="output-grid"></div>
+                <div id="input-grid">
                 </div>
             </div>
-        </div>
-        <div id="output">
-            <h2>Visualize</h2>
-            <div class="horizontal-container">
-                <div id="output-colorized">
+            <div>
+                <div id="rough-settings">
+                    <h3>Preview</h3>
                     <div class="horizontal-container">
-                        <div id="colorized-output-grid">Click "Calculate" to show colored pattern</div>
-                        <div style="visibility: hidden; padding: 5px;" id="colorized-output-settings">
+                        <div>
+                            <div class="horizontal-container" id="period">
+                                <p>Repeats:</p>
+                                <div id="simple-period-minus" class="button sign">-</div>
+                                <div id="simple-period-count" class="amount">1</div>
+                                <div id="simple-period-plus" class="button sign">+</div>
+                            </div>
+                            <div class="button" id="rough-show-period">Highlight Repeats Off</div>
+                        </div>
+                        <div id="calculate-wrapper" class="settings">
+                            <div class="button" id="colorized-calculate-button">Calculate Colors</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="output-grid"></div>
+            </div>
+        </div>
+    </div>
+    <div id="output" class="card">
+        <h2>Visualize</h2>
+        <div class="horizontal-container">
+            <div id="output-colorized">
+                <div class="horizontal-container">
+                    <div id="colorized-output-grid">Click "Calculate" to show colored pattern</div>
+                    <div style="visibility: hidden;" id="colorized-output-settings">
+                        <div>
+                            <h3>Result Calculations</h3>
+                            <p style="visibility: hidden;" id="design-control-label">Design Repeats:</p>
+                            <div class="horizontal-container" id="design-repeats">
+                                <div style="visibility: hidden;" id="design-minus" class="button sign">-</div>
+                                <div style="visibility: hidden;" id="design-count" class="amount">1</div>
+                                <div style="visibility: hidden;" id="design-plus" class="button sign">+</div>
+                            </div>
+                            <p id="design-stats"></p>
+                        </div>
+                        <div>
+                            <h3>Recolor</h3>
                             <div class="horizontal-container">
-                                <div>
-                                    <p style="visibility: hidden;" id="design-control-label">Design Repeats:</p>
-                                    <div class="horizontal-container" id="design-repeats">
-                                        <div style="visibility: hidden;" id="design-minus" class="button sign">-</div>
-                                        <div style="visibility: hidden;" id="design-count" class="amount">1</div>
-                                        <div style="visibility: hidden;" id="design-plus" class="button sign">+</div>
-                                    </div>
-                                    <p id="design-stats"></p>
-                                </div>
+                                <div id="color-settings"></div>
                                 <div class="horizontal-container" id="paint-tray" style="flex:none; gap:0; "></div>
                             </div>
-                            <div id="color-settings"></div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
 </body>

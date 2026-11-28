@@ -1,11 +1,66 @@
 body {
-    background-color: antiquewhite;
-    font-family: 'Times New Roman', Times, serif;
-    color: maroon;
+    background-color: rgb(55, 68, 31);
+    color:rgb(255, 255, 235);
+
+    font-family: "Faculty Glyphic", serif;
+    font-size: 14px;
 }
 
-#input {
-    background-color: burlywood;
+h1, h2 {
+    font-family: 'Amarante', "Faculty Glyphic", Verdana, sans-serif;
+    text-align: center;
+}
+
+h2 {
+    padding: 5px;
+    margin: 0px;
+}
+
+hr {
+    height: 5px;
+    border-width: 0px;
+    background-color: rgb(99, 85, 57);
+}
+
+a {
+  color: inherit; 
+  text-decoration: inherit; 
+  height: 100%;
+}
+
+.card {
+    border-width: 10px;
+    border-color: rgb(99, 85, 57);
+    border-radius: 5px;
+    border-style: double;
+    color: darkolivegreen;
+    background-color:rgb(255, 255, 235);
+    padding: 5px;
+    height: 100%;
+    gap: 2%;
+    font-family: "Faculty Glyphic", serif;
+    max-width: 775px;
+    margin: auto;
+}
+
+p {
+    font-family: "Faculty Glyphic", serif;
+}
+
+.footer {
+    text-align: center;
+}
+
+.amarante-regular {
+  font-family: "Amarante", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.faculty-glyphic-regular {
+  font-family: "Faculty Glyphic", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .horizontal-container {
@@ -24,8 +79,10 @@ body {
 }
 
 .button {
-    background-color: burlywood;
-    padding: 2px;
+    background-color:  darkolivegreen;
+    color: rgb(255, 255, 235);
+    padding: 5px;
+    border-radius: 5px;
     text-align: center;
     width: fit-content;
 }
@@ -33,10 +90,6 @@ body {
 .colorIndex {
     width: 50px;
     flex: 0 !important;
-}
-
-#input .button {
-    background-color: antiquewhite;
 }
 
 .sign {
@@ -54,7 +107,7 @@ body {
 }
 
 .shaded {
-    background-color: rgb(255, 218, 171);
+    background-color:  rgb(255, 255, 195);
 }
 
 .amount {
@@ -62,7 +115,8 @@ body {
     max-height: 20px;
     padding: 0px;
     text-align: center;
-    background-color: whitesmoke;
+    background-color: rgb(255, 255, 195);
+    color: darkolivegreen;
 }
 
 p {
@@ -99,9 +153,6 @@ p {
     border: 0px !important;
 }
 
-#colorized-output-settings {
-    background-color: rgb(255, 218, 171);
-}
 
 .designer-grid-tile, .renderer-grid-tile, .colorized-output-grid-tile {
     padding: 0 !important;
@@ -120,9 +171,4 @@ p {
 
 #calculate-wrapper {
     max-width: 30%;
-}
-
-#colorized-calculate-button {
-    color: antiquewhite !important;
-    background-color: maroon !important;
 }
