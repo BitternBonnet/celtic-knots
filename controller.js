@@ -381,20 +381,62 @@ function joinAllEdgeStrands(endpoints, lcm) {
 
 function joinEdgeStrandsAtBottom() {
     var bottomStrands = strandsMap.slice(strandsMap.length - originalStrandsLength);
+
+    var joinPairs = [];
     for (var s = 0; s < originalStrandsLength; s++) {
         var strand = bottomStrands[s]
         var strandIndex = strandsMap.length - originalStrandsLength + s;
+        console.log(`${s}: Joining bottom strand ${strand} @ si ${strandIndex}`);
 
         // calculate top index
         var topIndex = calculateTopStrandToMatchBottom(s)
         console.log(`${s}: connects to ${topIndex}`)
 
         // join together 
-         console.log(`${strandIndex}: ${topIndex} =?= ${strand}, ${strandsMap[topIndex]} =?= ${strandsMap[strand]}`)
-        if(topIndex != -1 && topIndex != strand){
-            strandsMap[strand] = topIndex;
+        console.log(`${strandIndex}: ${topIndex} =?= ${strand}, ${strandsMap[topIndex]} =?= ${strandsMap[strand]}`)
+        if(topIndex != -1 && topIndex != strand && strand != -1){
+            console.log(`\t\t${strand} SHOULD JOIN ${strandsMap[topIndex]}`)
+            console.log(`adding join pair ${[strand, strandsMap[topIndex]]}`);
+            joinPairs.push([strand, strandsMap[topIndex]]);
         }
+    }
 
+    console.log(joinPairs);
+
+    var joinGroups = [];
+    for(var jps = 0; jps < joinPairs.length; jps++){
+        var pair = joinPairs[jps];
+        var hasBeenAdded = false;
+
+        for(var jgs = 0; jgs < joinGroups.length; jgs++){
+            var group = joinGroups[jgs];
+            if(group.includes(pair[0])){
+                hasBeenAdded = true;
+                if(!group.includes(pair[1])){
+                    joinGroups[jgs].push(pair[1])
+                }
+            } else if (group.includes(pair[1])){
+                hasBeenAdded = true;
+                if(!group.includes(pair[0])){
+                    joinGroups[jgs].push(pair[0])
+                }
+            }
+        }
+        if(!hasBeenAdded){
+            joinGroups.push(pair);
+        }
+    }
+
+    console.log(joinGroups);
+
+    for(var jgs = 0; jgs < joinGroups.length; jgs++){
+        var minStrand = Math.min(...joinGroups[jgs]);
+        for(var s = 0; s < joinGroups[jgs].length; s++){
+            var thisStrand = joinGroups[jgs][s]
+            if(thisStrand != minStrand){
+                strandsMap[thisStrand] = minStrand;
+            }
+        }
     }
 }
 
@@ -844,10 +886,11 @@ function flattenStrand(index, logging = false) {
     while (strandsMap[index] != -1 && strandsMap[strandsMap[index]] != -1) {
         if (logging) console.log(`Flattening strand ${index} - current si ${strandsMap[index]}`)
         if (strandsMap[index] == strandsMap[strandsMap[index]]) {
-            //console.log(`Encountered a loop at ${index}: map index ${strandsMap[index]}, row ${index % originalStrandsLength}`)
+            if(logging) console.log(`Encountered a loop at ${index}: map index ${strandsMap[index]} to ${strandsMap[strandsMap[index]]}, row ${index % originalStrandsLength}`)
             break;
+        } else {
+            strandsMap[index] = strandsMap[strandsMap[index]];
         }
-        strandsMap[index] = strandsMap[strandsMap[index]];
     }
     if (logging) console.log(`Flattening strand ${index} - final strand ${strandsMap[index]}`)
     return strandsMap[index];
